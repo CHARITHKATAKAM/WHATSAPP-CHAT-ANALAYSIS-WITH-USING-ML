@@ -1,0 +1,24 @@
+# Flask & Web
+flask==3.1.0
+flask-cors==5.0.1
+
+# NLP & Text Processing
+nltk==3.9.1
+textblob==0.18.0
+emoji==2.14.1
+
+# Machine Learning
+scikit-learn==1.6.1
+numpy==2.2.3
+pandas==2.2.3
+
+# Data Visualization (backend)
+matplotlib==3.10.0
+wordcloud==1.9.4
+
+# Database
+# pymongo==4.10.1  # Uncomment for MongoDB
+
+# Utilities
+python-dateutil==2.9.0
+uuid6==2024.7.10

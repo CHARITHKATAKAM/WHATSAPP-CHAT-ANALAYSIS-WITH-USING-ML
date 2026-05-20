@@ -1,0 +1,48 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Node
+node_modules/
+frontend/node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Datasets (large files)
+datasets/*.txt
+datasets/*.csv
+datasets/*.json
+!datasets/.gitkeep
+
+# ML model caches
+*.pkl
+*.h5
+*.pt
+*.pth
+
+# Logs
+*.log
+npm-debug.log*
+
+# Misc
+.cache/

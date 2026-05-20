@@ -1,0 +1,761 @@
+@import "tailwindcss";
+
+/* ================================================================
+   WHATSAPP CHAT INTELLIGENCE ENGINE — Premium Design System
+   Inspired by Stripe, Vercel, Linear — Luxury SaaS Layout
+   ================================================================ */
+
+@theme {
+  --color-dark-900: #0a0a0f;
+  --color-dark-800: #0f0f1a;
+  --color-dark-700: #141425;
+  --color-dark-600: #1a1a30;
+  --color-dark-500: #22223a;
+  --color-dark-400: #2a2a45;
+  --color-dark-300: #3a3a55;
+  --color-dark-200: #5a5a75;
+  --color-dark-100: #8a8aa5;
+
+  --color-neon-cyan: #00f0ff;
+  --color-neon-purple: #a855f7;
+  --color-neon-pink: #ec4899;
+  --color-neon-green: #22c55e;
+  --color-neon-orange: #f97316;
+  --color-neon-blue: #3b82f6;
+  --color-neon-yellow: #eab308;
+  --color-neon-red: #ef4444;
+
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ============== Base Styles ============== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-dark-900);
+  color: #e2e8f0;
+  min-height: 100vh;
+  overflow-x: clip;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ============== Custom Scrollbar — Minimal ============== */
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-dark-400);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-dark-300);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-dark-400) transparent;
+}
+
+/* ================================================================
+   GLASS CARD — Elevated, Spacious, Premium
+   ================================================================ */
+
+.glass-card {
+  background: rgba(20, 20, 37, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.15),
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 240, 255, 0.12);
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.25),
+    0 0 20px rgba(0, 240, 255, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transform: translateY(-2px);
+}
+
+.glass-card-static {
+  background: rgba(20, 20, 37, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* ================================================================
+   NEON GLOW TEXT — Refined subtlety
+   ================================================================ */
+
+.neon-text-cyan {
+  color: var(--color-neon-cyan);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.35), 0 0 20px rgba(0, 240, 255, 0.12);
+}
+
+.neon-text-purple {
+  color: var(--color-neon-purple);
+  text-shadow: 0 0 8px rgba(168, 85, 247, 0.35), 0 0 20px rgba(168, 85, 247, 0.12);
+}
+
+.neon-text-pink {
+  color: var(--color-neon-pink);
+  text-shadow: 0 0 8px rgba(236, 72, 153, 0.35);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-neon-cyan), var(--color-neon-purple), var(--color-neon-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-warm {
+  background: linear-gradient(135deg, var(--color-neon-orange), var(--color-neon-pink), var(--color-neon-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ================================================================
+   BUTTONS — Premium micro-interactions
+   ================================================================ */
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-neon-cyan), var(--color-neon-purple));
+  color: white;
+  padding: 12px 32px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 240, 255, 0.25), 0 0 60px rgba(0, 240, 255, 0.08);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 15px rgba(0, 240, 255, 0.15);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: #c8c8e0;
+  padding: 10px 22px;
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(0, 240, 255, 0.2);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* ================================================================
+   UPLOAD ZONE — Spacious, subtle, premium
+   ================================================================ */
+
+.upload-zone {
+  border: 1px dashed rgba(0, 240, 255, 0.15);
+  border-radius: 28px;
+  background: rgba(0, 240, 255, 0.01);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.upload-zone:hover,
+.upload-zone.drag-active {
+  border-color: rgba(0, 240, 255, 0.35);
+  background: rgba(0, 240, 255, 0.025);
+  box-shadow: 0 8px 50px rgba(0, 0, 0, 0.15), 0 0 40px rgba(0, 240, 255, 0.04);
+}
+
+/* ================================================================
+   STAT CARD — Elevated, spacious, uniform
+   ================================================================ */
+
+.stat-card {
+  background: rgba(20, 20, 37, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 28px 24px;
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-neon-cyan), var(--color-neon-purple));
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.25),
+    0 0 16px rgba(0, 240, 255, 0.04);
+  border-color: rgba(0, 240, 255, 0.1);
+}
+
+/* ================================================================
+   TAB NAVIGATION — Clean, spacious, active glow
+   ================================================================ */
+
+.tab-nav-wrapper {
+  background: rgba(15, 15, 26, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  padding: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tab-nav-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 0.8rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  color: var(--color-dark-100);
+  background: transparent;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
+}
+
+.tab-btn:hover {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.tab-btn.active {
+  background: rgba(0, 240, 255, 0.08);
+  color: var(--color-neon-cyan);
+  border-color: rgba(0, 240, 255, 0.15);
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.06), inset 0 1px 0 rgba(0, 240, 255, 0.05);
+  font-weight: 600;
+}
+
+/* ================================================================
+   CHART CONTAINER — Premium embedded feel
+   ================================================================ */
+
+.chart-container {
+  background: rgba(12, 12, 22, 0.5);
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* ================================================================
+   PROGRESS BAR — Sleek
+   ================================================================ */
+
+.progress-bar {
+  height: 8px;
+  border-radius: 8px;
+  background: var(--color-dark-500);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 8px;
+  transition: width 1s ease;
+}
+
+/* ================================================================
+   BADGE — Refined, compact
+   ================================================================ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 24px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.badge-positive {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.15);
+}
+
+.badge-negative {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.15);
+}
+
+.badge-neutral {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.15);
+}
+
+/* ================================================================
+   PREMIUM TABLE — Row glow, rounded, alternating rows
+   ================================================================ */
+
+.premium-table-wrapper {
+  background: rgba(15, 15, 26, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.premium-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.premium-table thead th {
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-dark-100);
+  background: rgba(20, 20, 37, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.premium-table thead th:last-child {
+  text-align: right;
+}
+
+.premium-table tbody tr {
+  transition: all 0.25s ease;
+}
+
+.premium-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.premium-table tbody tr:hover {
+  background: rgba(0, 240, 255, 0.03);
+  box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.06);
+}
+
+.premium-table tbody td {
+  padding: 16px 20px;
+  font-size: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.025);
+  vertical-align: middle;
+}
+
+.premium-table tbody td:last-child {
+  text-align: right;
+}
+
+.premium-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ================================================================
+   SECTION LAYOUT — Vertical rhythm & hierarchy
+   ================================================================ */
+
+.dashboard-section {
+  margin-bottom: 48px;
+}
+
+.dashboard-section:last-child {
+  margin-bottom: 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.section-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.section-subtitle {
+  font-size: 0.78rem;
+  color: var(--color-dark-100);
+  margin-top: 2px;
+  letter-spacing: 0.01em;
+}
+
+/* ================================================================
+   HEADER — Clean, airy sticky bar
+   ================================================================ */
+
+.app-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.app-header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ================================================================
+   ANIMATIONS — Smooth, subtle
+   ================================================================ */
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(0, 240, 255, 0.15);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes orb-float {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  25% {
+    transform: translate(30px, -20px) scale(1.1);
+  }
+
+  50% {
+    transform: translate(-10px, -40px) scale(0.9);
+  }
+
+  75% {
+    transform: translate(-30px, 10px) scale(1.05);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite;
+}
+
+/* ================================================================
+   AMBIENT BACKGROUND — Softer, less distracting
+   ================================================================ */
+
+.ambient-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.1;
+  animation: orb-float 20s ease-in-out infinite;
+}
+
+.ambient-orb-1 {
+  width: 500px;
+  height: 500px;
+  background: var(--color-neon-cyan);
+  top: -15%;
+  right: -8%;
+  animation-delay: 0s;
+}
+
+.ambient-orb-2 {
+  width: 450px;
+  height: 450px;
+  background: var(--color-neon-purple);
+  bottom: -15%;
+  left: -8%;
+  animation-delay: -7s;
+}
+
+.ambient-orb-3 {
+  width: 350px;
+  height: 350px;
+  background: var(--color-neon-pink);
+  top: 45%;
+  left: 50%;
+  animation-delay: -12s;
+  opacity: 0.05;
+}
+
+/* ================================================================
+   LOADING SPINNER
+   ================================================================ */
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--color-dark-400);
+  border-top-color: var(--color-neon-cyan);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ================================================================
+   TOOLTIP — Darker, cleaner
+   ================================================================ */
+
+.tooltip-custom {
+  background: rgba(20, 20, 37, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4) !important;
+  color: #e2e8f0 !important;
+  font-size: 0.8rem !important;
+  padding: 12px 16px !important;
+}
+
+/* ================================================================
+   DIVIDER — Subtle section separator
+   ================================================================ */
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.04) 20%,
+      rgba(255, 255, 255, 0.06) 50%,
+      rgba(255, 255, 255, 0.04) 80%,
+      transparent);
+  margin: 40px 0;
+}
+
+/* ================================================================
+   RESPONSIVE — Mobile adjustments (desktop-first)
+   ================================================================ */
+
+@media (max-width: 768px) {
+  .stat-card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .glass-card {
+    border-radius: 16px;
+  }
+
+  .app-header-inner {
+    padding: 0 16px;
+    height: 64px;
+  }
+
+  .dashboard-section {
+    margin-bottom: 32px;
+  }
+
+  .section-header {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+
+  .tab-nav-wrapper {
+    padding: 4px;
+    border-radius: 12px;
+  }
+
+  .tab-btn {
+    padding: 8px 14px;
+    font-size: 0.78rem;
+  }
+
+  .premium-table thead th,
+  .premium-table tbody td {
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-card {
+    padding: 16px 14px;
+    border-radius: 14px;
+  }
+
+  .app-header-inner {
+    height: 56px;
+    padding: 0 12px;
+  }
+}
